@@ -58,8 +58,48 @@ const ChapterSchema = z.object({
   build: z.string().optional(),
 });
 
+/** A runnable open-weight model card (layout: models). */
+const ModelSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string().min(1),
+  maker: z.string().min(1),
+  base: z.string().min(1),
+  method: z.enum(["abliterated", "heretic", "uncensored fine-tune", "low-refusal fine-tune"]),
+  uses: z.array(z.enum(["chat", "coding", "writing", "vision", "reasoning", "agents"])).min(1),
+  params: z.number().positive(),
+  active: z.number().positive().optional(),
+  sizes: z.string().optional(),
+  file: z.object({ quant: z.string(), gb: z.number().positive() }),
+  ctx: z.number().int().positive(),
+  license: z.string().min(1),
+  permissive: z.boolean().default(false),
+  hf: z.url(),
+  gguf: z.url().optional(),
+  ollama: z.string().optional(),
+  ollamaUrl: z.url().optional(),
+  run: z.string().optional(),
+  good: z.string().min(1),
+  likes: z.number().int().nonnegative().default(0),
+  downloads: z.number().int().nonnegative().default(0),
+  released: z.string().regex(/^\d{4}-\d{2}$/),
+  tier: z.enum(["phone", "laptop", "gaming-pc", "workstation", "server"]),
+});
+const ToolSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string().min(1),
+  url: z.url(),
+  repo: z.url().optional(),
+  kind: z.string().min(1),
+  os: z.string().min(1),
+  license: z.string().min(1),
+  what: z.string().min(1),
+  best: z.string().min(1),
+  steps: z.array(z.object({ text: z.string().min(1), cmd: z.string().optional() })).min(1),
+});
+const PlanSchema = z.object({ name: z.string(), price: z.number().nonnegative(), url: z.url(), note: z.string().optional() });
+
 const GuideSchema = z.object({
-  layout: z.enum(["formulas", "course"]).default("formulas"),
+  layout: z.enum(["formulas", "course", "models"]).default("formulas"),
   title: z.string().min(1),
   shortTitle: z.string().optional(),
   hook: z.string().optional(),
@@ -79,7 +119,16 @@ const GuideSchema = z.object({
   sections: z.array(SectionSchema).default([]),
   chapters: z.array(ChapterSchema).default([]),
   resources: z.array(ItemSchema).default([]),
-}).refine((g) => (g.layout === "course" ? g.chapters.length > 0 : g.sections.length > 0), { message: "a formulas guide needs sections; a course needs chapters" });
+  models: z.array(ModelSchema).default([]),
+  tools: z.array(ToolSchema).default([]),
+  plans: z.array(PlanSchema).default([]),
+  interactives: z.number().int().nonnegative().default(0),
+  explainer: z.string().default(""),
+}).refine((g) => (g.layout === "course" ? g.chapters.length > 0 : g.layout === "models" ? g.models.length > 0 : g.sections.length > 0), { message: "a formulas guide needs sections; a course needs chapters; a models guide needs models" });
+
+export type ModelCard = z.infer<typeof ModelSchema> & { goodHtml: string };
+export type Tool = z.infer<typeof ToolSchema> & { whatHtml: string };
+export type Plan = z.infer<typeof PlanSchema>;
 
 export type Formula = z.infer<typeof FormulaSchema> & { html: string; meansHtml: string; botHtml?: string; exampleHtml?: string; number: string };
 export type Section = Omit<z.infer<typeof SectionSchema>, "formulas"> & { number: string; introHtml: string; formulas: Formula[] };
@@ -103,7 +152,10 @@ export type Chapter = {
   buildHtml?: string;
   build?: string;
 };
-export type Guide = Omit<z.infer<typeof GuideSchema>, "sections" | "resources" | "chapters"> & {
+export type Guide = Omit<z.infer<typeof GuideSchema>, "sections" | "resources" | "chapters" | "models" | "tools"> & {
+  models: ModelCard[];
+  tools: Tool[];
+  explainerHtml: string;
   kind: "guide";
   /** e.g. "70 formulas" or "16 chapters, 16 interactives": used in titles, feeds and llms.txt */
   countLabel: string;
@@ -259,9 +311,17 @@ function load(file: string): Guide {
     d.layout === "course"
       ? chapters.map((c) => ({ id: c.id, title: c.title, kicker: c.phase, intro: c.summary, number: c.number, introHtml: c.summaryHtml, formulas: c.equations }))
       : sections;
-  const interactiveCount = chapters.filter((c) => c.interactive).length;
-  const count = d.layout === "course" ? chapters.length : sections.reduce((n, s) => n + s.formulas.length, 0);
-  const unit = d.layout === "course" ? "chapters" : d.unit;
+  const isModels = d.layout === "models";
+  const mids = new Set<string>();
+  for (const m of [...d.models, ...d.tools]) {
+    if (ids.has(m.id) || mids.has(m.id)) throw new Error(`Duplicate id "${m.id}" in content/guides/${file}`);
+    mids.add(m.id);
+  }
+  const models: ModelCard[] = d.models.map((m) => ({ ...m, goodHtml: inline(m.good, `${file} → model ${m.id}`) }));
+  const tools: Tool[] = d.tools.map((t) => ({ ...t, whatHtml: inline(t.what, `${file} → tool ${t.id}`) }));
+  const interactiveCount = isModels ? d.interactives : chapters.filter((c) => c.interactive).length;
+  const count = d.layout === "course" ? chapters.length : isModels ? models.length : sections.reduce((n, s) => n + s.formulas.length, 0);
+  const unit = d.layout === "course" ? "chapters" : isModels ? "models" : d.unit;
   return {
     ...d,
     kind: "guide",
@@ -270,7 +330,10 @@ function load(file: string): Guide {
     verified,
     count,
     unit,
-    countLabel: d.layout === "course" ? `${chapters.length} chapters, ${interactiveCount} interactives` : `${count} ${unit}`,
+    countLabel: d.layout === "course" ? `${chapters.length} chapters, ${interactiveCount} interactives` : isModels ? `${models.length} models, ${tools.length} free tools` : `${count} ${unit}`,
+    models,
+    tools,
+    explainerHtml: d.explainer ? mdMath(d.explainer, `${file} → explainer`) : "",
     chapters,
     interactiveCount,
     quizCount: chapters.reduce((n, c) => n + c.quiz.length, 0),

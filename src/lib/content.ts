@@ -230,6 +230,32 @@ export function addGuidesToIndex(out: SearchEntry[], guides: Guide[]) {
         k: [c.title, c.short, c.summary, c.phase, c.interactive?.title ?? "", g.shortTitle, "chapter lesson course"].join(" ").toLowerCase(),
       });
     }
+    for (const m of g.models) {
+      out.push({
+        t: "item",
+        slug: g.slug,
+        id: m.id,
+        name: m.name,
+        desc: m.good.replace(/`/g, "").replace(/\*\*/g, ""),
+        list: g.shortTitle,
+        accent: g.accent,
+        badge: `Model · ${m.method} · ~${m.file.gb} GB`,
+        k: [m.name, m.maker, m.base, m.method, ...m.uses, m.license, m.ollama ?? "", g.shortTitle, "model uncensored abliterated local"].join(" ").toLowerCase(),
+      });
+    }
+    for (const t of g.tools) {
+      out.push({
+        t: "item",
+        slug: g.slug,
+        id: t.id,
+        name: t.name,
+        desc: t.what.replace(/`/g, "").replace(/\*\*/g, ""),
+        list: g.shortTitle,
+        accent: g.accent,
+        badge: `Tool · ${t.kind}`,
+        k: [t.name, t.kind, t.os, t.what, t.best, g.shortTitle, "tool run local free"].join(" ").toLowerCase(),
+      });
+    }
     for (const s of g.sections) {
       for (const f of s.formulas) {
         out.push({

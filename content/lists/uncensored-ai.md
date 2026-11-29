@@ -162,6 +162,8 @@ items:
 
 Some models are fine-tuned on new data (like Dolphin or Hermes). Others have the refusal behaviour removed from the weights directly (called **abliterated** or **heretic**). Both run on your own machine, so your prompts never leave it.
 
+**Want the full guide?** [See all 28 free uncensored models](/models) with a model finder, a VRAM calculator for your hardware, an interactive abliteration explainer and copy-paste setup for Ollama, LM Studio, llama.cpp, Jan and Open WebUI.
+
 ## Use them responsibly
 
 These are general-purpose open models. Follow the law and each model's licence. Any model can be confidently wrong, so check important answers.

@@ -259,6 +259,26 @@ export function guideLd(guide: Guide) {
     organizationLd(),
     personLd(),
   ];
+  if (guide.models.length) {
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${url}#models`,
+      name: `${guide.title} (${guide.countLabel})`,
+      numberOfItems: guide.models.length + guide.tools.length,
+      itemListElement: [
+        ...guide.models.map((m, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: { "@type": "SoftwareApplication", name: m.name, url: m.hf, applicationCategory: "AI model", operatingSystem: "Windows, macOS, Linux", description: m.good.replace(/\*\*/g, ""), license: m.license, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" } },
+        })),
+        ...guide.tools.map((t, i) => ({
+          "@type": "ListItem",
+          position: guide.models.length + i + 1,
+          item: { "@type": "SoftwareApplication", name: t.name, url: t.url, applicationCategory: "DeveloperApplication", operatingSystem: t.os, description: t.what.replace(/\*\*/g, ""), offers: { "@type": "Offer", price: 0, priceCurrency: "USD" } },
+        })),
+      ],
+    });
+  }
   if (guide.faq.length) {
     graph.push({
       "@type": "FAQPage",

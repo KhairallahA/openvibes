@@ -45,6 +45,18 @@ export function GET() {
       `## ${g.shortTitle} (${g.countLabel})`,
       "",
       ...(g.disclaimer ? [g.disclaimer, ""] : []),
+      ...(g.models.length
+        ? [
+            "### Models",
+            "",
+            ...g.models.map((m) => `- [${m.name}](${m.hf}) — ${m.method}, base ${m.base}, ${m.sizes ?? `${m.params}B`}, ~${m.file.gb} GB at ${m.file.quant}, license ${m.license}. ${m.good.replace(/\*\*/g, "")}${m.ollama ? ` Run: \`${m.ollama}\`` : m.run ? ` Run: \`${m.run}\`` : ""}`),
+            "",
+            "### Free tools to run them",
+            "",
+            ...g.tools.map((t) => `- [${t.name}](${t.url}) — ${t.kind}, ${t.os}: ${t.what.replace(/\*\*/g, "")}${t.steps.find((x) => x.cmd) ? ` Start: \`${t.steps.find((x) => x.cmd)!.cmd}\`` : ""}`),
+            "",
+          ]
+        : []),
       ...g.sections.flatMap((s) => [
         `### ${s.number}. ${s.title}`,
         "",
