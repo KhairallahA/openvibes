@@ -14,9 +14,9 @@ export function Footer() {
             <span className="text-brand">.</span>
           </p>
           <p className="mt-2 max-w-sm text-sm text-muted">{site.tagline}</p>
-          <p className="mt-4 max-w-sm text-xs leading-relaxed text-faint">
+          {/* <p className="mt-4 max-w-sm text-xs leading-relaxed text-faint">
             Independent and not affiliated with any company listed. Names are trademarks of their owners. Offers and numbers change; every item shows the date it was last verified.
-          </p>
+          </p> */}
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-faint">Lists</p>
