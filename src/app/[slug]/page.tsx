@@ -108,7 +108,7 @@ export default async function ListPage({ params }: PageProps<"/[slug]">) {
                 <span className="inline-flex items-center gap-1.5">
                   <IconShield width={15} height={15} className="text-accent-fg" /> Verified {verifiedLabel}
                 </span>
-                <span>{sources} official sources</span>
+                <span>{sources} official source{sources === 1 ? "" : "s"}</span>
                 <span>No affiliate links</span>
               </div>
               <div className="mt-6">
