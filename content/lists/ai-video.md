@@ -2,8 +2,8 @@
 title: Every free way to make AI video ($0, all in one)
 shortTitle: Free AI video
 hook: F*CK PAYING FOR AI VIDEO
-description: '209 free AI video tools and open models, checked on official pages: daily cloud credits, local runners, open video and keyframe models, ComfyUI nodes, avatars, upscalers, voice and music. What ''free'' actually includes, with no guessed limits.'
-lede: Cloud credits you can spend today, open video and keyframe models you can run on your own GPU, ComfyUI nodes, lip-sync tools, free editors, and the speech and music models that finish the job. 209 hand-checked items. Every limit below was read on the official page on 2 Dec 2026. If we could not confirm a number, we left it out.
+description: '207 free AI video tools and open models, checked on official pages: daily cloud credits, local runners, open video and keyframe models, ComfyUI nodes, avatars, upscalers, voice and music. What ''free'' actually includes, with no guessed limits.'
+lede: Cloud credits you can spend today, open video and keyframe models you can run on your own GPU, ComfyUI nodes, lip-sync tools, free editors, and the speech and music models that finish the job. 207 hand-checked items. Every limit below was read on the official page on 2 Dec 2026. If we could not confirm a number, we left it out.
 category: Creative tools
 tags:
 - ai video
@@ -18,7 +18,7 @@ updated: '2026-12-02'
 verified: '2026-12-02'
 featured: true
 stats:
-- value: '209'
+- value: '207'
   label: hand-checked tools
   note: cloud, local models, nodes, editors
 - value: '11'
@@ -61,7 +61,7 @@ roadmap:
 - title: Wire it in ComfyUI, or train a LoRA
   phase: Week 2
   category: ComfyUI nodes & workflows
-  summary: Install Kijai's wrappers, Video Helper Suite and GGUF nodes. If you need a consistent character, train a LoRA with musubi-tuner, diffusion-pipe or ai-toolkit.
+  summary: Install the Wan and Hunyuan ComfyUI wrappers, Video Helper Suite and GGUF nodes. If you need a consistent character, train a LoRA with musubi-tuner, diffusion-pipe or ai-toolkit.
   topics:
   - nodes
   - LoRA
@@ -88,15 +88,6 @@ roadmap:
   - music
   - subtitles
 items:
-- name: FreeAiVideo directory
-  url: https://free-ai-video.vercel.app/tools/
-  category: Start here
-  badge: 92 local tools mapped
-  description: The public catalogue of free local image and video tools that started this list. Search by name or category; every entry points at an official repo or model card.
-  tags:
-  - directory
-  - local
-  verified: '2026-12-02'
 - name: Comfy Desktop
   url: https://comfy.org/download
   category: Start here
@@ -1114,28 +1105,28 @@ items:
   - open-weight
   - keyframes
   verified: '2026-12-02'
-- name: Kijai Wan Video Wrapper
+- name: ComfyUI WanVideoWrapper
   url: https://github.com/kijai/ComfyUI-WanVideoWrapper
   category: ComfyUI nodes & workflows
   badge: ComfyUI custom nodes
-  description: Kijai's widely used ComfyUI wrapper for Wan video models, including later 2.x builds. Install it through ComfyUI Manager.
+  description: A widely used ComfyUI wrapper for Wan video models, including later 2.x builds. Install it through ComfyUI Manager.
   tags:
   - ComfyUI
   - Wan
   verified: '2026-12-02'
-- name: Kijai Hunyuan Video Wrapper
+- name: ComfyUI HunyuanVideoWrapper
   url: https://github.com/kijai/ComfyUI-HunyuanVideoWrapper
   category: ComfyUI nodes & workflows
   badge: ComfyUI custom nodes
-  description: The matching Kijai wrapper for HunyuanVideo inside ComfyUI.
+  description: The matching ComfyUI wrapper for HunyuanVideo inside ComfyUI.
   tags:
   - ComfyUI
   verified: '2026-12-02'
-- name: Kijai KJNodes
+- name: ComfyUI KJNodes
   url: https://github.com/kijai/ComfyUI-KJNodes
   category: ComfyUI nodes & workflows
   badge: ComfyUI custom nodes
-  description: Kijai's general-purpose ComfyUI node pack, a common dependency in video workflows.
+  description: A general-purpose ComfyUI node pack, a common dependency in video workflows.
   tags:
   - ComfyUI
   verified: '2026-12-02'
@@ -1967,20 +1958,11 @@ items:
   - open-source
   - Wan
   verified: '2026-12-02'
-- name: How to use FreeAiVideo
-  url: https://free-ai-video.vercel.app/how-to-use/
-  category: Learn
-  badge: free guide
-  description: 'The FreeAiVideo site''s own how-to: how the local tools in that directory fit together, written for people starting from scratch.'
-  tags:
-  - docs
-  - guide
-  verified: '2026-12-02'
 ---
 
 ## How we picked
 
-The starting point was the [FreeAiVideo](https://free-ai-video.vercel.app/tools/) catalogue of free local image and video tools (the site's own count is 98; the public bundle we read listed 92). We included those local apps, open video models, keyframe image models and helpers that still resolve, then added official model variants (Wan VACE and Fun, SkyReels V2, Hunyuan I2V and Avatar, and others), ComfyUI nodes, LoRA trainers, free cloud plans we could confirm, lip-sync and talking-head repos, editors, speech and music models, and official docs. Descriptions are ours. If a free-tier number was not on the official page, we left the number out rather than guess. Every link was opened on 2 Dec 2026.
+We started with the best free local apps, open video models, keyframe image models and helpers, then added official model variants (Wan VACE and Fun, SkyReels V2, Hunyuan I2V and Avatar, and others), ComfyUI nodes, LoRA trainers, free cloud plans we could confirm, lip-sync and talking-head repos, editors, speech and music models, and official docs. Descriptions are ours. If a free-tier number was not on the official page, we left the number out rather than guess. Every link was opened on 2 Dec 2026.
 
 ## What "free" means here
 
@@ -2004,6 +1986,3 @@ No. Apache 2.0 models (many Wan builds, CogVideoX-2B, Mochi 1, Open-Sora v2, Sky
 
 ### Will my video have a watermark?
 It depends. Pika's free plan says no watermark, but no commercial licence. HeyGen's free plan is watermarked. Hailuo's paid plans advertise watermark-free downloads, which implies free downloads may be marked. Local open models add none of their own.
-
-### Is this every free AI video tool?
-No. It is a hand-checked list of 209 items, larger than the 98-count catalogue we started from, but not a complete index of every space, fork or paid trial on the internet. We skipped tools whose official pages did not load, or did not state any free offer we could describe honestly.

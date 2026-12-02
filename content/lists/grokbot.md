@@ -778,7 +778,6 @@ We went through every bot on the official Grok Bot marketplace, every bot mapped
 
 - [Grok Bot Marketplace](https://x.ai/bot/marketplace): the official shelf, 93 bots from the Grok Bot team and invited builders.
 - [Grok Bot Directory](https://grok-bot.directory): 2,136 community bots, sortable by installs, plus apps that add new tools.
-- [Grok Bot OS](https://grokbotguide.dev): an interactive map of the official bots, the memories and routines they ship with, and the patterns they share.
 - [Grok Bot use cases](https://x.ai/bot/use-cases) and [Grok Bot Guides](https://x.ai/bot/guides): the official tour and how-tos.
 
 ## How to add a bot

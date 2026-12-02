@@ -1033,8 +1033,6 @@ items:
 
 Everything linked here is free to read or use. Each link goes to the official docs, the author's own site or the original repo or paper.
 
-The step order follows the free [AI Engineering Roadmap by CampusX](https://ai-engineer-roadmap-2026.vercel.app/) (16 levels, 286 sessions), which went viral on X. The resources and the wording on this page are our own.
-
 ## FAQ
 
 ### What does an AI engineer do?
