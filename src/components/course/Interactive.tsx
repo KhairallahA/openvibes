@@ -25,6 +25,23 @@ const REGISTRY: Record<string, ComponentType> = {
   Integrators: load(() => import("../interactives/Integrators")),
   GridworldRL: load(() => import("../interactives/GridworldRL")),
   LipmWalker: load(() => import("../interactives/LipmWalker")),
+  // /hackpath
+  CiaSorter: load(() => import("../cyber/CiaSorter")),
+  PortExplainer: load(() => import("../cyber/PortExplainer")),
+  PermissionCalc: load(() => import("../cyber/PermissionCalc")),
+  EventIdLookup: load(() => import("../cyber/EventIdLookup")),
+  HashLab: load(() => import("../cyber/HashLab")),
+  PasswordEntropy: load(() => import("../cyber/PasswordEntropy")),
+  AttackDefense: load(() => import("../cyber/AttackDefense")),
+  StrideBuilder: load(() => import("../cyber/StrideBuilder")),
+  PhishSpotter: load(() => import("../cyber/PhishSpotter")),
+  SharedResponsibility: load(() => import("../cyber/SharedResponsibility")),
+  LogHunt: load(() => import("../cyber/LogHunt")),
+  IrOrder: load(() => import("../cyber/IrOrder")),
+  PathPicker: load(() => import("../cyber/PathPicker")),
+  RoadmapTracker: load(() => import("../cyber/RoadmapTracker")),
+  LabFinder: load(() => import("../cyber/LabFinder")),
+  Glossary: load(() => import("../cyber/Glossary")),
 };
 export const INTERACTIVE_NAMES = Object.keys(REGISTRY);
 

@@ -20,8 +20,9 @@ export function CourseView({ guide }: { guide: Guide }) {
   const hours = Math.round(chapters.reduce((n, c) => n + c.minutes, 0) / 60);
   const courses = guide.resources.filter((r) => r.tags.includes("course")).length;
   const phases = [...new Set(chapters.map((c) => c.phase))];
+  const copy = guide.copy;
   const extra = [
-    { id: "free-courses", title: `All ${guide.resources.length} free courses & books` },
+    { id: "free-courses", title: copy.refsToc ?? `All ${guide.resources.length} free courses & books` },
     ...(guide.bodyHtml ? [{ id: "notes", title: "FAQ" }] : []),
   ];
   const shareText = guide.hook ?? `${guide.title} (${guide.countLabel})`;
@@ -41,7 +42,7 @@ export function CourseView({ guide }: { guide: Guide }) {
             <div className="animate-rise">
               <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-xs text-muted backdrop-blur">
                 <span className="font-mono text-accent-fg">{guide.icon}</span>
-                Free interactive course · {guide.category}
+                {copy.badge ?? "Free interactive course"} · {guide.category}
                 <span className="font-semibold text-accent-fg lg:hidden">· {guide.interactiveCount} interactives</span>
               </p>
               <h1 className="mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-6xl">{guide.title}</h1>
@@ -61,7 +62,7 @@ export function CourseView({ guide }: { guide: Guide }) {
             </div>
             <div className="hidden animate-rise rounded-3xl border border-line bg-surface/70 p-6 text-center backdrop-blur lg:block lg:min-w-56">
               <p className="font-display text-7xl font-extrabold leading-none tracking-tight text-accent-fg tabular-nums sm:text-8xl">{guide.interactiveCount}</p>
-              <p className="mt-2 text-xs uppercase tracking-[0.2em] text-faint">live simulations</p>
+              <p className="mt-2 text-xs uppercase tracking-[0.2em] text-faint">{copy.interactiveLabel ?? "live simulations"}</p>
             </div>
           </div>
           {guide.stats.length > 0 && (
@@ -90,7 +91,7 @@ export function CourseView({ guide }: { guide: Guide }) {
         <h2 id="map-title" className="mt-1 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           {chapters.length} steps, in order
         </h2>
-        <p className="mt-2 max-w-2xl text-sm text-muted">Each step: a plain-English lesson, the key equations, a live simulation you can poke, a worked example, runnable code, a quiz, and the best free course to go deeper.</p>
+        <p className="mt-2 max-w-2xl text-sm text-muted">{copy.mapIntro ?? "Each step: a plain-English lesson, the key equations, a live simulation you can poke, a worked example, runnable code, a quiz, and the best free course to go deeper."}</p>
         <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-4">
           {phases.map((ph) => (
             <div key={ph}>
@@ -263,12 +264,14 @@ export function CourseView({ guide }: { guide: Guide }) {
           </div>
 
           <section id="free-courses" className="mt-24 scroll-mt-24" aria-labelledby="refs-title">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-fg">$0 · go deeper</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-fg">{copy.refsKicker ?? "$0 · go deeper"}</p>
             <h2 id="refs-title" className="mt-1 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-              {guide.resources.length} free courses, books & docs
+              {guide.resources.length} {copy.refsTitle ?? "free courses, books & docs"}
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-muted">
-              {courses} full free courses (MIT, Stanford, ETH Zurich, Penn, Berkeley, Hugging Face, NVIDIA…) plus free textbooks and official docs, grouped by chapter. Every link checked {verifiedLabel}. “Free to audit” means the lectures are free; only certificates cost money.
+              {copy.refsIntro
+                ? `${copy.refsIntro} Every link checked ${verifiedLabel}.`
+                : `${courses} full free courses (MIT, Stanford, ETH Zurich, Penn, Berkeley, Hugging Face, NVIDIA…) plus free textbooks and official docs, grouped by chapter. Every link checked ${verifiedLabel}. “Free to audit” means the lectures are free; only certificates cost money.`}
             </p>
             <div className="mt-6">
               <ListExplorer slug={guide.slug} items={guide.resources} categories={guide.resourceCategories} tags={guide.resourceTags} verifiedLabel={verifiedLabel} />

@@ -124,6 +124,18 @@ const GuideSchema = z.object({
   plans: z.array(PlanSchema).default([]),
   interactives: z.number().int().nonnegative().default(0),
   explainer: z.string().default(""),
+  /** Optional wording overrides for the course layout (defaults suit the robotics course). */
+  copy: z
+    .object({
+      badge: z.string().optional(),
+      interactiveLabel: z.string().optional(),
+      mapIntro: z.string().optional(),
+      refsKicker: z.string().optional(),
+      refsTitle: z.string().optional(),
+      refsIntro: z.string().optional(),
+      refsToc: z.string().optional(),
+    })
+    .default({}),
 }).refine((g) => (g.layout === "course" ? g.chapters.length > 0 : g.layout === "models" ? g.models.length > 0 : g.sections.length > 0), { message: "a formulas guide needs sections; a course needs chapters; a models guide needs models" });
 
 export type ModelCard = z.infer<typeof ModelSchema> & { goodHtml: string };
